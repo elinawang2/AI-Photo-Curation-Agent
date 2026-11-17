@@ -3,3 +3,6 @@ data/raw
 
 # ignore OS specific files
 .DS_Store
+
+.vscode
+__pycache__
