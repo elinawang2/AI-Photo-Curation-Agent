@@ -1,6 +1,6 @@
 {
     "group_01": {
-        "photos": ["group_01/IMG_2313.jpeg", "group_01/IMG_2314.jpeg", "group_01/IMG_2315.jpeg", "group_01/IMG_2316.jpeg", "group_01/IMG_2317.jpeg", "group_01/IMG_2319.jpeg", "group_02/IMG_2320.jpeg", "group_03/IMG_2321.jpeg", "group_04/IMG_2323.jpeg", "group_04/IMG_2324.jpeg", "group_04/IMG_2325.jpeg", "group_04/IMG_2326.jpeg", "group_04/IMG_2327.jpeg", "group_04/IMG_2328.jpeg"],
+        "photos": ["group_01/IMG_2313.jpeg", "group_01/IMG_2314.jpeg", "group_01/IMG_2315.jpeg", "group_01/IMG_2316.jpeg", "group_01/IMG_2317.jpeg", "group_01/IMG_2319.jpeg", "group_01/IMG_2320.jpeg", "group_01/IMG_2321.jpeg", "group_01/IMG_2323.jpeg", "group_01/IMG_2324.jpeg", "group_01/IMG_2325.jpeg", "group_01/IMG_2326.jpeg", "group_01/IMG_2327.jpeg", "group_01/IMG_2328.jpeg"],
         "keep": ["group_01/IMG_2313.jpeg", "group_01/IMG_2321.jpeg", "group_01/IMG_2324.jpeg"]
     },
     "group_02": {
@@ -28,20 +28,20 @@
         "keep": ["group_07/IMG_2402.jpeg"]
     },
     "group_08": {
-        "photos": ["group_31/IMG_2584.jpeg", "group_31/IMG_2585.jpeg", "group_31/IMG_2586.jpeg", "group_31/IMG_2587.jpeg"],
-        "keep": ["group_31/IMG_2584.jpeg"]
+        "photos": ["group_08/IMG_2584.png", "group_08/IMG_2585.png", "group_08/IMG_2586.png", "group_08/IMG_2587.png"],
+        "keep": ["group_08/IMG_2584.png"]
     },
     "group_09": {
-        "photos": ["group_09/IMG_7985.jpeg", "group_09/IMG_7986.jpeg", "group_09/IMG_7988.jpeg", "group_09/IMG_7991.jpeg"],
-        "keep": ["group_09/IMG_7986.jpeg"]
+        "photos": ["group_09/IMG_7985.JPG", "group_09/IMG_7986.JPG", "group_09/IMG_7988.JPG", "group_09/IMG_7991.JPG"],
+        "keep": ["group_09/IMG_7986.JPG"]
     },
     "group_10": {
-        "photos": ["group_10/IMG_7978.jpeg"],
-        "keep": ["group_10/IMG_7978.jpeg"]
+        "photos": ["group_10/IMG_7978.JPG"],
+        "keep": ["group_10/IMG_7978.JPG"]
     },
     "group_11": {
-        "photos": ["group_11/IMG_7982.jpeg"],
-        "keep": ["group_11/IMG_7982.jpeg"]
+        "photos": ["group_11/IMG_7982.JPG"],
+        "keep": ["group_11/IMG_7982.JPG"]
     },
     "group_12": {
         "photos": ["group_12/IMG_6479.jpeg"],
@@ -56,8 +56,8 @@
         "keep": ["group_14/IMG_1012.jpeg"]
     },
     "group_15": {
-        "photos": ["group_15/IMG_7352.jpeg", "group_15/IMG_7353.jpeg"],
-        "keep": ["group_15/IMG_7353.jpeg"]
+        "photos": ["group_15/IMG_7352.JPG", "group_15/IMG_7353.JPG"],
+        "keep": ["group_15/IMG_7353.JPG"]
     },
     "group_16": {
         "photos": ["group_16/IMG_2368_2.jpeg", "group_16/IMG_2368.jpeg"],
