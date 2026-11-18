@@ -3,9 +3,11 @@ from pathlib import Path
 import experiment1 as exp1
 import project
 
+RAW_DIR = Path("data/raw")
+
 def pairwise() -> None:
     # compute pairwise metrics
-    paths = project.get_images(Path("data/raw"))
+    paths = project.get_images(RAW_DIR)
     hashes = project.compute_hashes(paths)
     groups = project.group_images(hashes, 18)
     _, group_of, _ = project.load_labels()
@@ -41,7 +43,7 @@ def split() -> None:
     #print(project.get_fold_names(true_groups, folds, 1))
 
 def run_experiment1() -> None:
-    paths = project.get_images(Path("data/raw"))
+    paths = project.get_images(RAW_DIR)
     hashes = project.compute_hashes(paths)
 
     # Test the results on threshold = 10
@@ -51,6 +53,15 @@ def run_experiment1() -> None:
     thresholds = [2,4,6,8,10,12,14,16,18,20,22,24,26]
     exp1.calculate_thresholds(hashes, 5, thresholds)
 
+def test_quality_scores() -> None:
+    groups, _, _ = project.load_labels()
+    paths = project.get_images(RAW_DIR)
+
+    features = project.compute_features(paths)
+    scores = project.quality_scores(features, groups)
+
+    print(dict(sorted(scores.items())))
+
 if __name__ == "__main__":
-    run_experiment1()
+    test_quality_scores()
     

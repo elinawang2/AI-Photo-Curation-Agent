@@ -3,6 +3,7 @@ from PIL import Image
 import imagehash
 from pathlib import Path
 import json
+import cv2
 
 SEED = 32
 N_FOLDS = 5
@@ -10,6 +11,10 @@ EXTENSIONS = {".jpg", ".jpeg", ".png"}
 RAW_DIR = Path("data/raw")
 LABELS_PATH = Path("data/labels.json")
 FOLDS_PATH = Path("data/folds.json")
+CLIP_LOW = 5
+CLIP_HIGH = 250
+MAX_SIDE = 1024
+SHARPNESS_WEIGHT = 0.7
 
 def get_images(path: Path) -> list:
     # get image paths from the folder path
@@ -208,6 +213,88 @@ def get_fold_names(groups: dict, folds: dict, test_fold: int) -> tuple:
             train.extend(names)
 
     return sorted(train), sorted(test)
+
+def compute_features(paths: list) -> dict:
+    """
+    Compute sharpness and exposure scores for each image in paths
+
+    Args:
+        paths: list of paths to images in the dataset
+
+    Return:
+        a dict mapping file name to a dict containing its sharpness and exposure scores
+    """
+    features = {}
+    for path in sorted(paths):
+        image = cv2.imread(str(path))
+        if image is None:
+            print(f"Could not open image at path {path}")
+            return None
+
+        # convert image to grayscale
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        height, width = gray.shape
+        scale = min(1.0, MAX_SIDE / max(height, width))
+
+        if scale < 1.0:
+            gray = cv2.resize(gray, None, fx=scale, fy=scale)
+
+        # compute sharpness
+        var = cv2.Laplacian(gray, cv2.CV_64F).var()
+
+        # compute exposure
+        mean_term = 1.0 - abs(float(gray.mean()) - 128.0) / 128.0
+        clipped_fraction = float(((gray < CLIP_LOW) | (gray > CLIP_HIGH)).mean())
+        exp = mean_term * (1.0 - clipped_fraction)
+
+        features[path.name] = {"sharpness": float(var), "exposure": exp}
+
+    return features
+
+def min_max(values: dict) -> dict:
+    """Normalize values to range [0,1]
+
+    If there is only one value, or all values are equal, nothing distinguishes the photos
+    on this feature, so every photo gets 1.0 
+
+    Args:
+        values: dict mapping feature type (ex. sharpness) to its corresponding value
+
+    Return: 
+        a dict mapping features to the normalized value
+    """
+    low = min(values.values())
+    high = max(values.values())
+    diff = high - low
+
+    if diff == 0:
+        return {name: 1.0 for name in values}
+    
+    return {name: (value - low) / diff for name, value in values.items()}
+
+def quality_scores(features: dict, groups: dict, sharpness_w: float=SHARPNESS_WEIGHT) -> dict:
+    """
+    Combine the normalized sharpness and exposure given sharpness weight to produce the overall quality score. 
+    The score is relative to the rest of the images in the same group. 1 is the best quality and 0 is the worst.
+    Any single-group images are scored 1.0
+
+    Args:
+        features: dict that maps filename to a dict containing sharpness and exposure
+        groups: dict that maps group ID to a list of filenames in that group
+        sharpness_w: float that holds the weight of sharpness in range [0, 1] (exposure weight = 1 - sharpness weight)
+    
+    Return:
+        dict that maps filename to quality score in [0, 1]
+    """
+    scores = {}
+    for names in groups.values():
+        s = min_max({n: features[n]["sharpness"] for n in names})
+        e = min_max({n: features[n]["exposure"] for n in names})
+
+        for n in names:
+            scores[n] = sharpness_w * s[n] + (1.0 - sharpness_w) * e[n]
+
+    return scores
 
 if __name__ == "__main__":
     paths = get_images(RAW_DIR)
