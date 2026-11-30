@@ -1,0 +1,1057 @@
+{
+  "all groups": {
+    "predicted": [
+      {
+        "fold": 0,
+        "mode": "predicted",
+        "threshold": 20,
+        "params": {
+          "sharpness_w": 0.5,
+          "w": 0.5,
+          "lam": 0.5
+        },
+        "train_f1": 0.7540983606557378,
+        "n_train_photos": 59,
+        "n_test_photos": 31,
+        "n_test_groups": 9,
+        "methods": {
+          "keep-all": {
+            "precision": 0.2903225806451613,
+            "recall": 1.0,
+            "f1": 0.45000000000000007,
+            "photos_kept": 31,
+            "saved_fraction_photos": 0.0,
+            "saved_fraction_size": 0.0,
+            "mb_saved": 0.0,
+            "mb_total": 79.693985,
+            "kept": [
+              "IMG_2313.jpeg",
+              "IMG_2314.jpeg",
+              "IMG_2315.jpeg",
+              "IMG_2316.jpeg",
+              "IMG_2317.jpeg",
+              "IMG_2319.jpeg",
+              "IMG_2320.jpeg",
+              "IMG_2321.jpeg",
+              "IMG_2323.jpeg",
+              "IMG_2324.jpeg",
+              "IMG_2325.jpeg",
+              "IMG_2326.jpeg",
+              "IMG_2327.jpeg",
+              "IMG_2328.jpeg",
+              "IMG_2332.jpeg",
+              "IMG_2334.jpeg",
+              "IMG_2335.jpeg",
+              "IMG_2336.jpeg",
+              "IMG_2337.jpeg",
+              "IMG_2338.jpeg",
+              "IMG_2339.jpeg",
+              "IMG_2361.jpeg",
+              "IMG_2370.jpeg",
+              "IMG_2370_2.jpeg",
+              "IMG_2402.jpeg",
+              "IMG_2563.jpeg",
+              "IMG_2566.jpeg",
+              "IMG_2567.jpeg",
+              "IMG_2573.jpeg",
+              "IMG_2574.jpeg",
+              "IMG_2577.jpeg"
+            ]
+          },
+          "sharpest-only": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "photos_kept": 9,
+            "saved_fraction_photos": 0.7096774193548387,
+            "saved_fraction_size": 0.7051674226103763,
+            "mb_saved": 56.197602,
+            "mb_total": 79.693985,
+            "kept": [
+              "IMG_2313.jpeg",
+              "IMG_2336.jpeg",
+              "IMG_2361.jpeg",
+              "IMG_2370.jpeg",
+              "IMG_2370_2.jpeg",
+              "IMG_2402.jpeg",
+              "IMG_2563.jpeg",
+              "IMG_2567.jpeg",
+              "IMG_2577.jpeg"
+            ]
+          },
+          "quality-diversity": {
+            "precision": 0.5454545454545454,
+            "recall": 0.6666666666666666,
+            "f1": 0.6,
+            "photos_kept": 11,
+            "saved_fraction_photos": 0.6451612903225806,
+            "saved_fraction_size": 0.6444856534655659,
+            "mb_saved": 51.36163,
+            "mb_total": 79.693985,
+            "kept": [
+              "IMG_2313.jpeg",
+              "IMG_2327.jpeg",
+              "IMG_2336.jpeg",
+              "IMG_2361.jpeg",
+              "IMG_2370.jpeg",
+              "IMG_2370_2.jpeg",
+              "IMG_2402.jpeg",
+              "IMG_2563.jpeg",
+              "IMG_2567.jpeg",
+              "IMG_2573.jpeg",
+              "IMG_2577.jpeg"
+            ]
+          },
+          "random": {
+            "precision": 0.5277777777777778,
+            "recall": 0.5277777777777778,
+            "f1": 0.5277777777777778,
+            "photos_kept": 9,
+            "saved_fraction_photos": 0.7096774193548387,
+            "saved_fraction_size": 0.7096251015682049,
+            "mb_saved": 56.5528522,
+            "mb_total": 79.693985,
+            "kept": [
+              "IMG_2319.jpeg",
+              "IMG_2336.jpeg",
+              "IMG_2361.jpeg",
+              "IMG_2370.jpeg",
+              "IMG_2370_2.jpeg",
+              "IMG_2402.jpeg",
+              "IMG_2563.jpeg",
+              "IMG_2566.jpeg",
+              "IMG_2577.jpeg"
+            ]
+          }
+        }
+      },
+      {
+        "fold": 1,
+        "mode": "predicted",
+        "threshold": 18,
+        "params": {
+          "sharpness_w": 0.9,
+          "w": 0.5,
+          "lam": 0.4
+        },
+        "train_f1": 0.75,
+        "n_train_photos": 79,
+        "n_test_photos": 11,
+        "n_test_groups": 7,
+        "methods": {
+          "keep-all": {
+            "precision": 0.6363636363636364,
+            "recall": 1.0,
+            "f1": 0.7777777777777778,
+            "photos_kept": 11,
+            "saved_fraction_photos": 0.0,
+            "saved_fraction_size": 0.0,
+            "mb_saved": 0.0,
+            "mb_total": 36.352826,
+            "kept": [
+              "IMG_0529.jpeg",
+              "IMG_0530.jpeg",
+              "IMG_1012.jpeg",
+              "IMG_2359.jpeg",
+              "IMG_2360.jpeg",
+              "IMG_6314.jpeg",
+              "IMG_6315.jpeg",
+              "IMG_6479.jpeg",
+              "IMG_7352.JPG",
+              "IMG_7353.JPG",
+              "IMG_7978.JPG"
+            ]
+          },
+          "sharpest-only": {
+            "precision": 0.7142857142857143,
+            "recall": 0.7142857142857143,
+            "f1": 0.7142857142857143,
+            "photos_kept": 7,
+            "saved_fraction_photos": 0.36363636363636365,
+            "saved_fraction_size": 0.2792797181710165,
+            "mb_saved": 10.152607,
+            "mb_total": 36.352826,
+            "kept": [
+              "IMG_0530.jpeg",
+              "IMG_1012.jpeg",
+              "IMG_2359.jpeg",
+              "IMG_6315.jpeg",
+              "IMG_6479.jpeg",
+              "IMG_7352.JPG",
+              "IMG_7978.JPG"
+            ]
+          },
+          "quality-diversity": {
+            "precision": 0.6,
+            "recall": 0.8571428571428571,
+            "f1": 0.7058823529411764,
+            "photos_kept": 10,
+            "saved_fraction_photos": 0.09090909090909094,
+            "saved_fraction_size": 0.015307063060241877,
+            "mb_saved": 0.556455,
+            "mb_total": 36.352826,
+            "kept": [
+              "IMG_0529.jpeg",
+              "IMG_0530.jpeg",
+              "IMG_1012.jpeg",
+              "IMG_2359.jpeg",
+              "IMG_2360.jpeg",
+              "IMG_6314.jpeg",
+              "IMG_6315.jpeg",
+              "IMG_6479.jpeg",
+              "IMG_7352.JPG",
+              "IMG_7978.JPG"
+            ]
+          },
+          "random": {
+            "precision": 0.7285714285714285,
+            "recall": 0.7285714285714285,
+            "f1": 0.7285714285714285,
+            "photos_kept": 7,
+            "saved_fraction_photos": 0.36363636363636365,
+            "saved_fraction_size": 0.2795288391059336,
+            "mb_saved": 10.16166325,
+            "mb_total": 36.352826,
+            "kept": [
+              "IMG_0530.jpeg",
+              "IMG_1012.jpeg",
+              "IMG_2360.jpeg",
+              "IMG_6315.jpeg",
+              "IMG_6479.jpeg",
+              "IMG_7352.JPG",
+              "IMG_7978.JPG"
+            ]
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "mode": "predicted",
+        "threshold": 18,
+        "params": {
+          "sharpness_w": 0.9,
+          "w": 0.5,
+          "lam": 0.5
+        },
+        "train_f1": 0.7419354838709677,
+        "n_train_photos": 76,
+        "n_test_photos": 14,
+        "n_test_groups": 8,
+        "methods": {
+          "keep-all": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "photos_kept": 14,
+            "saved_fraction_photos": 0.0,
+            "saved_fraction_size": 0.0,
+            "mb_saved": 0.0,
+            "mb_total": 119.300337,
+            "kept": [
+              "IMG_2372.jpeg",
+              "IMG_2397.jpeg",
+              "IMG_2398.jpeg",
+              "IMG_2584.png",
+              "IMG_2585.png",
+              "IMG_2586.png",
+              "IMG_2587.png",
+              "IMG_4385.jpeg",
+              "IMG_7982.JPG",
+              "IMG_7985.JPG",
+              "IMG_7986.JPG",
+              "IMG_7988.JPG",
+              "IMG_7991.JPG",
+              "IMG_8129.jpeg"
+            ]
+          },
+          "sharpest-only": {
+            "precision": 0.75,
+            "recall": 0.8571428571428571,
+            "f1": 0.7999999999999999,
+            "photos_kept": 8,
+            "saved_fraction_photos": 0.4285714285714286,
+            "saved_fraction_size": 0.6488731544823716,
+            "mb_saved": 77.410786,
+            "mb_total": 119.300337,
+            "kept": [
+              "IMG_2372.jpeg",
+              "IMG_2397.jpeg",
+              "IMG_2587.png",
+              "IMG_4385.jpeg",
+              "IMG_7982.JPG",
+              "IMG_7985.JPG",
+              "IMG_7986.JPG",
+              "IMG_8129.jpeg"
+            ]
+          },
+          "quality-diversity": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8571428571428571,
+            "f1": 0.75,
+            "photos_kept": 9,
+            "saved_fraction_photos": 0.3571428571428571,
+            "saved_fraction_size": 0.6441523798880803,
+            "mb_saved": 76.847596,
+            "mb_total": 119.300337,
+            "kept": [
+              "IMG_2372.jpeg",
+              "IMG_2397.jpeg",
+              "IMG_2587.png",
+              "IMG_4385.jpeg",
+              "IMG_7982.JPG",
+              "IMG_7985.JPG",
+              "IMG_7986.JPG",
+              "IMG_7991.JPG",
+              "IMG_8129.jpeg"
+            ]
+          },
+          "random": {
+            "precision": 0.73125,
+            "recall": 0.8357142857142856,
+            "f1": 0.7799999999999999,
+            "photos_kept": 8,
+            "saved_fraction_photos": 0.4285714285714286,
+            "saved_fraction_size": 0.6889475328975809,
+            "mb_saved": 82.19167285,
+            "mb_total": 119.300337,
+            "kept": [
+              "IMG_2372.jpeg",
+              "IMG_2398.jpeg",
+              "IMG_2587.png",
+              "IMG_4385.jpeg",
+              "IMG_7982.JPG",
+              "IMG_7985.JPG",
+              "IMG_7986.JPG",
+              "IMG_8129.jpeg"
+            ]
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "mode": "predicted",
+        "threshold": 18,
+        "params": {
+          "sharpness_w": 0.7,
+          "w": 0.75,
+          "lam": 0.4
+        },
+        "train_f1": 0.71875,
+        "n_train_photos": 68,
+        "n_test_photos": 22,
+        "n_test_groups": 8,
+        "methods": {
+          "keep-all": {
+            "precision": 0.3181818181818182,
+            "recall": 1.0,
+            "f1": 0.4827586206896552,
+            "photos_kept": 22,
+            "saved_fraction_photos": 0.0,
+            "saved_fraction_size": 0.0,
+            "mb_saved": 0.0,
+            "mb_total": 60.729913,
+            "kept": [
+              "IMG_0528.jpeg",
+              "IMG_2342.jpeg",
+              "IMG_2343.jpeg",
+              "IMG_2344.jpeg",
+              "IMG_2345.jpeg",
+              "IMG_2346.jpeg",
+              "IMG_2347.jpeg",
+              "IMG_2348.jpeg",
+              "IMG_2349.jpeg",
+              "IMG_2350.jpeg",
+              "IMG_2351.jpeg",
+              "IMG_2352.jpeg",
+              "IMG_2353.jpeg",
+              "IMG_2357.jpeg",
+              "IMG_2358.jpeg",
+              "IMG_2366.jpeg",
+              "IMG_2367.jpeg",
+              "IMG_2367_2.jpeg",
+              "IMG_2369.jpeg",
+              "IMG_2369_2.jpeg",
+              "IMG_2391.jpeg",
+              "IMG_2400.jpeg"
+            ]
+          },
+          "sharpest-only": {
+            "precision": 0.625,
+            "recall": 0.7142857142857143,
+            "f1": 0.6666666666666666,
+            "photos_kept": 8,
+            "saved_fraction_photos": 0.6363636363636364,
+            "saved_fraction_size": 0.5385131212027259,
+            "mb_saved": 32.703855,
+            "mb_total": 60.729913,
+            "kept": [
+              "IMG_0528.jpeg",
+              "IMG_2348.jpeg",
+              "IMG_2352.jpeg",
+              "IMG_2357.jpeg",
+              "IMG_2358.jpeg",
+              "IMG_2367.jpeg",
+              "IMG_2367_2.jpeg",
+              "IMG_2400.jpeg"
+            ]
+          },
+          "quality-diversity": {
+            "precision": 0.6,
+            "recall": 0.8571428571428571,
+            "f1": 0.7058823529411764,
+            "photos_kept": 10,
+            "saved_fraction_photos": 0.5454545454545454,
+            "saved_fraction_size": 0.42495140738963355,
+            "mb_saved": 25.807262,
+            "mb_total": 60.729913,
+            "kept": [
+              "IMG_0528.jpeg",
+              "IMG_2348.jpeg",
+              "IMG_2350.jpeg",
+              "IMG_2352.jpeg",
+              "IMG_2357.jpeg",
+              "IMG_2358.jpeg",
+              "IMG_2367.jpeg",
+              "IMG_2367_2.jpeg",
+              "IMG_2391.jpeg",
+              "IMG_2400.jpeg"
+            ]
+          },
+          "random": {
+            "precision": 0.44375,
+            "recall": 0.5071428571428571,
+            "f1": 0.47333333333333333,
+            "photos_kept": 8,
+            "saved_fraction_photos": 0.6363636363636364,
+            "saved_fraction_size": 0.5550502320001677,
+            "mb_saved": 33.7081523,
+            "mb_total": 60.729913,
+            "kept": [
+              "IMG_0528.jpeg",
+              "IMG_2349.jpeg",
+              "IMG_2353.jpeg",
+              "IMG_2357.jpeg",
+              "IMG_2358.jpeg",
+              "IMG_2366.jpeg",
+              "IMG_2369.jpeg",
+              "IMG_2391.jpeg"
+            ]
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "mode": "predicted",
+        "threshold": 18,
+        "params": {
+          "sharpness_w": 0.9,
+          "w": 0.5,
+          "lam": 0.4
+        },
+        "train_f1": 0.7142857142857143,
+        "n_train_photos": 78,
+        "n_test_photos": 12,
+        "n_test_groups": 6,
+        "methods": {
+          "keep-all": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "photos_kept": 12,
+            "saved_fraction_photos": 0.0,
+            "saved_fraction_size": 0.0,
+            "mb_saved": 0.0,
+            "mb_total": 37.146688,
+            "kept": [
+              "IMG_2364.jpeg",
+              "IMG_2368.jpeg",
+              "IMG_2368_2.jpeg",
+              "IMG_2373.jpeg",
+              "IMG_2374.jpeg",
+              "IMG_2374_2.jpeg",
+              "IMG_2568.jpeg",
+              "IMG_2569.jpeg",
+              "IMG_2570.jpeg",
+              "IMG_2571.jpeg",
+              "IMG_2572.jpeg",
+              "IMG_6478.jpeg"
+            ]
+          },
+          "sharpest-only": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1": 0.8333333333333334,
+            "photos_kept": 6,
+            "saved_fraction_photos": 0.5,
+            "saved_fraction_size": 0.37813551506933807,
+            "mb_saved": 14.046482,
+            "mb_total": 37.146688,
+            "kept": [
+              "IMG_2364.jpeg",
+              "IMG_2373.jpeg",
+              "IMG_2374_2.jpeg",
+              "IMG_2568.jpeg",
+              "IMG_2569.jpeg",
+              "IMG_6478.jpeg"
+            ]
+          },
+          "quality-diversity": {
+            "precision": 0.7142857142857143,
+            "recall": 0.8333333333333334,
+            "f1": 0.7692307692307692,
+            "photos_kept": 7,
+            "saved_fraction_photos": 0.41666666666666663,
+            "saved_fraction_size": 0.3078064994650398,
+            "mb_saved": 11.433992,
+            "mb_total": 37.146688,
+            "kept": [
+              "IMG_2364.jpeg",
+              "IMG_2373.jpeg",
+              "IMG_2374_2.jpeg",
+              "IMG_2568.jpeg",
+              "IMG_2569.jpeg",
+              "IMG_2572.jpeg",
+              "IMG_6478.jpeg"
+            ]
+          },
+          "random": {
+            "precision": 0.6333333333333333,
+            "recall": 0.6333333333333333,
+            "f1": 0.6333333333333333,
+            "photos_kept": 6,
+            "saved_fraction_photos": 0.5,
+            "saved_fraction_size": 0.43040977838993344,
+            "mb_saved": 15.98829775,
+            "mb_total": 37.146688,
+            "kept": [
+              "IMG_2364.jpeg",
+              "IMG_2373.jpeg",
+              "IMG_2374_2.jpeg",
+              "IMG_2568.jpeg",
+              "IMG_2572.jpeg",
+              "IMG_6478.jpeg"
+            ]
+          }
+        }
+      }
+    ],
+    "true": [
+      {
+        "fold": 0,
+        "mode": "true",
+        "threshold": 20,
+        "params": {
+          "sharpness_w": 0.7,
+          "w": 0.75,
+          "lam": 0.5
+        },
+        "train_f1": 0.8070175438596491,
+        "n_train_photos": 59,
+        "n_test_photos": 31,
+        "n_test_groups": 7,
+        "methods": {
+          "keep-all": {
+            "precision": 0.2903225806451613,
+            "recall": 1.0,
+            "f1": 0.45000000000000007,
+            "photos_kept": 31,
+            "saved_fraction_photos": 0.0,
+            "saved_fraction_size": 0.0,
+            "mb_saved": 0.0,
+            "mb_total": 79.693985,
+            "kept": [
+              "IMG_2313.jpeg",
+              "IMG_2314.jpeg",
+              "IMG_2315.jpeg",
+              "IMG_2316.jpeg",
+              "IMG_2317.jpeg",
+              "IMG_2319.jpeg",
+              "IMG_2320.jpeg",
+              "IMG_2321.jpeg",
+              "IMG_2323.jpeg",
+              "IMG_2324.jpeg",
+              "IMG_2325.jpeg",
+              "IMG_2326.jpeg",
+              "IMG_2327.jpeg",
+              "IMG_2328.jpeg",
+              "IMG_2332.jpeg",
+              "IMG_2334.jpeg",
+              "IMG_2335.jpeg",
+              "IMG_2336.jpeg",
+              "IMG_2337.jpeg",
+              "IMG_2338.jpeg",
+              "IMG_2339.jpeg",
+              "IMG_2361.jpeg",
+              "IMG_2370.jpeg",
+              "IMG_2370_2.jpeg",
+              "IMG_2402.jpeg",
+              "IMG_2563.jpeg",
+              "IMG_2566.jpeg",
+              "IMG_2567.jpeg",
+              "IMG_2573.jpeg",
+              "IMG_2574.jpeg",
+              "IMG_2577.jpeg"
+            ]
+          },
+          "sharpest-only": {
+            "precision": 0.8571428571428571,
+            "recall": 0.6666666666666666,
+            "f1": 0.75,
+            "photos_kept": 7,
+            "saved_fraction_photos": 0.7741935483870968,
+            "saved_fraction_size": 0.7460038671676413,
+            "mb_saved": 59.452021,
+            "mb_total": 79.693985,
+            "kept": [
+              "IMG_2313.jpeg",
+              "IMG_2336.jpeg",
+              "IMG_2361.jpeg",
+              "IMG_2370_2.jpeg",
+              "IMG_2402.jpeg",
+              "IMG_2563.jpeg",
+              "IMG_2567.jpeg"
+            ]
+          },
+          "quality-diversity": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "photos_kept": 9,
+            "saved_fraction_photos": 0.7096774193548387,
+            "saved_fraction_size": 0.6839187424245381,
+            "mb_saved": 54.50421,
+            "mb_total": 79.693985,
+            "kept": [
+              "IMG_2313.jpeg",
+              "IMG_2327.jpeg",
+              "IMG_2336.jpeg",
+              "IMG_2361.jpeg",
+              "IMG_2370_2.jpeg",
+              "IMG_2402.jpeg",
+              "IMG_2563.jpeg",
+              "IMG_2567.jpeg",
+              "IMG_2577.jpeg"
+            ]
+          },
+          "random": {
+            "precision": 0.6071428571428571,
+            "recall": 0.4722222222222222,
+            "f1": 0.53125,
+            "photos_kept": 7,
+            "saved_fraction_photos": 0.7741935483870968,
+            "saved_fraction_size": 0.758799296458823,
+            "mb_saved": 60.47173975,
+            "mb_total": 79.693985,
+            "kept": [
+              "IMG_2319.jpeg",
+              "IMG_2336.jpeg",
+              "IMG_2361.jpeg",
+              "IMG_2370_2.jpeg",
+              "IMG_2402.jpeg",
+              "IMG_2563.jpeg",
+              "IMG_2574.jpeg"
+            ]
+          }
+        }
+      },
+      {
+        "fold": 1,
+        "mode": "true",
+        "threshold": 18,
+        "params": {
+          "sharpness_w": 0.7,
+          "w": 0.75,
+          "lam": 0.5
+        },
+        "train_f1": 0.7999999999999999,
+        "n_train_photos": 79,
+        "n_test_photos": 11,
+        "n_test_groups": 7,
+        "methods": {
+          "keep-all": {
+            "precision": 0.6363636363636364,
+            "recall": 1.0,
+            "f1": 0.7777777777777778,
+            "photos_kept": 11,
+            "saved_fraction_photos": 0.0,
+            "saved_fraction_size": 0.0,
+            "mb_saved": 0.0,
+            "mb_total": 36.352826,
+            "kept": [
+              "IMG_0529.jpeg",
+              "IMG_0530.jpeg",
+              "IMG_1012.jpeg",
+              "IMG_2359.jpeg",
+              "IMG_2360.jpeg",
+              "IMG_6314.jpeg",
+              "IMG_6315.jpeg",
+              "IMG_6479.jpeg",
+              "IMG_7352.JPG",
+              "IMG_7353.JPG",
+              "IMG_7978.JPG"
+            ]
+          },
+          "sharpest-only": {
+            "precision": 0.7142857142857143,
+            "recall": 0.7142857142857143,
+            "f1": 0.7142857142857143,
+            "photos_kept": 7,
+            "saved_fraction_photos": 0.36363636363636365,
+            "saved_fraction_size": 0.2792797181710165,
+            "mb_saved": 10.152607,
+            "mb_total": 36.352826,
+            "kept": [
+              "IMG_0530.jpeg",
+              "IMG_1012.jpeg",
+              "IMG_2359.jpeg",
+              "IMG_6315.jpeg",
+              "IMG_6479.jpeg",
+              "IMG_7352.JPG",
+              "IMG_7978.JPG"
+            ]
+          },
+          "quality-diversity": {
+            "precision": 0.625,
+            "recall": 0.7142857142857143,
+            "f1": 0.6666666666666666,
+            "photos_kept": 8,
+            "saved_fraction_photos": 0.2727272727272727,
+            "saved_fraction_size": 0.17035797987204626,
+            "mb_saved": 6.192994,
+            "mb_total": 36.352826,
+            "kept": [
+              "IMG_0529.jpeg",
+              "IMG_0530.jpeg",
+              "IMG_1012.jpeg",
+              "IMG_2359.jpeg",
+              "IMG_6315.jpeg",
+              "IMG_6479.jpeg",
+              "IMG_7352.JPG",
+              "IMG_7978.JPG"
+            ]
+          },
+          "random": {
+            "precision": 0.7285714285714285,
+            "recall": 0.7285714285714285,
+            "f1": 0.7285714285714285,
+            "photos_kept": 7,
+            "saved_fraction_photos": 0.36363636363636365,
+            "saved_fraction_size": 0.2795288391059336,
+            "mb_saved": 10.16166325,
+            "mb_total": 36.352826,
+            "kept": [
+              "IMG_0530.jpeg",
+              "IMG_1012.jpeg",
+              "IMG_2360.jpeg",
+              "IMG_6315.jpeg",
+              "IMG_6479.jpeg",
+              "IMG_7352.JPG",
+              "IMG_7978.JPG"
+            ]
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "mode": "true",
+        "threshold": 18,
+        "params": {
+          "sharpness_w": 0.9,
+          "w": 0.75,
+          "lam": 0.3
+        },
+        "train_f1": 0.7741935483870968,
+        "n_train_photos": 76,
+        "n_test_photos": 14,
+        "n_test_groups": 7,
+        "methods": {
+          "keep-all": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "photos_kept": 14,
+            "saved_fraction_photos": 0.0,
+            "saved_fraction_size": 0.0,
+            "mb_saved": 0.0,
+            "mb_total": 119.300337,
+            "kept": [
+              "IMG_2372.jpeg",
+              "IMG_2397.jpeg",
+              "IMG_2398.jpeg",
+              "IMG_2584.png",
+              "IMG_2585.png",
+              "IMG_2586.png",
+              "IMG_2587.png",
+              "IMG_4385.jpeg",
+              "IMG_7982.JPG",
+              "IMG_7985.JPG",
+              "IMG_7986.JPG",
+              "IMG_7988.JPG",
+              "IMG_7991.JPG",
+              "IMG_8129.jpeg"
+            ]
+          },
+          "sharpest-only": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8571428571428571,
+            "f1": 0.8571428571428571,
+            "photos_kept": 7,
+            "saved_fraction_photos": 0.5,
+            "saved_fraction_size": 0.6534656813249404,
+            "mb_saved": 77.958676,
+            "mb_total": 119.300337,
+            "kept": [
+              "IMG_2372.jpeg",
+              "IMG_2397.jpeg",
+              "IMG_2587.png",
+              "IMG_4385.jpeg",
+              "IMG_7982.JPG",
+              "IMG_7986.JPG",
+              "IMG_8129.jpeg"
+            ]
+          },
+          "quality-diversity": {
+            "precision": 0.75,
+            "recall": 0.8571428571428571,
+            "f1": 0.7999999999999999,
+            "photos_kept": 8,
+            "saved_fraction_photos": 0.4285714285714286,
+            "saved_fraction_size": 0.6488731544823716,
+            "mb_saved": 77.410786,
+            "mb_total": 119.300337,
+            "kept": [
+              "IMG_2372.jpeg",
+              "IMG_2397.jpeg",
+              "IMG_2587.png",
+              "IMG_4385.jpeg",
+              "IMG_7982.JPG",
+              "IMG_7985.JPG",
+              "IMG_7986.JPG",
+              "IMG_8129.jpeg"
+            ]
+          },
+          "random": {
+            "precision": 0.7214285714285714,
+            "recall": 0.7214285714285714,
+            "f1": 0.7214285714285714,
+            "photos_kept": 7,
+            "saved_fraction_photos": 0.5,
+            "saved_fraction_size": 0.6935695332528692,
+            "mb_saved": 82.74307905,
+            "mb_total": 119.300337,
+            "kept": [
+              "IMG_2372.jpeg",
+              "IMG_2398.jpeg",
+              "IMG_2587.png",
+              "IMG_4385.jpeg",
+              "IMG_7982.JPG",
+              "IMG_7986.JPG",
+              "IMG_8129.jpeg"
+            ]
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "mode": "true",
+        "threshold": 18,
+        "params": {
+          "sharpness_w": 0.7,
+          "w": 0.75,
+          "lam": 0.4
+        },
+        "train_f1": 0.7619047619047619,
+        "n_train_photos": 68,
+        "n_test_photos": 22,
+        "n_test_groups": 6,
+        "methods": {
+          "keep-all": {
+            "precision": 0.3181818181818182,
+            "recall": 1.0,
+            "f1": 0.4827586206896552,
+            "photos_kept": 22,
+            "saved_fraction_photos": 0.0,
+            "saved_fraction_size": 0.0,
+            "mb_saved": 0.0,
+            "mb_total": 60.729913,
+            "kept": [
+              "IMG_0528.jpeg",
+              "IMG_2342.jpeg",
+              "IMG_2343.jpeg",
+              "IMG_2344.jpeg",
+              "IMG_2345.jpeg",
+              "IMG_2346.jpeg",
+              "IMG_2347.jpeg",
+              "IMG_2348.jpeg",
+              "IMG_2349.jpeg",
+              "IMG_2350.jpeg",
+              "IMG_2351.jpeg",
+              "IMG_2352.jpeg",
+              "IMG_2353.jpeg",
+              "IMG_2357.jpeg",
+              "IMG_2358.jpeg",
+              "IMG_2366.jpeg",
+              "IMG_2367.jpeg",
+              "IMG_2367_2.jpeg",
+              "IMG_2369.jpeg",
+              "IMG_2369_2.jpeg",
+              "IMG_2391.jpeg",
+              "IMG_2400.jpeg"
+            ]
+          },
+          "sharpest-only": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1": 0.923076923076923,
+            "photos_kept": 6,
+            "saved_fraction_photos": 0.7272727272727273,
+            "saved_fraction_size": 0.5817279534057623,
+            "mb_saved": 35.328288,
+            "mb_total": 60.729913,
+            "kept": [
+              "IMG_0528.jpeg",
+              "IMG_2348.jpeg",
+              "IMG_2358.jpeg",
+              "IMG_2367.jpeg",
+              "IMG_2391.jpeg",
+              "IMG_2400.jpeg"
+            ]
+          },
+          "quality-diversity": {
+            "precision": 0.75,
+            "recall": 0.8571428571428571,
+            "f1": 0.7999999999999999,
+            "photos_kept": 8,
+            "saved_fraction_photos": 0.6363636363636364,
+            "saved_fraction_size": 0.48587171531103623,
+            "mb_saved": 29.506947,
+            "mb_total": 60.729913,
+            "kept": [
+              "IMG_0528.jpeg",
+              "IMG_2348.jpeg",
+              "IMG_2352.jpeg",
+              "IMG_2357.jpeg",
+              "IMG_2358.jpeg",
+              "IMG_2367.jpeg",
+              "IMG_2391.jpeg",
+              "IMG_2400.jpeg"
+            ]
+          },
+          "random": {
+            "precision": 0.6,
+            "recall": 0.5142857142857142,
+            "f1": 0.5538461538461538,
+            "photos_kept": 6,
+            "saved_fraction_photos": 0.7272727272727273,
+            "saved_fraction_size": 0.6381380004611565,
+            "mb_saved": 38.754065250000004,
+            "mb_total": 60.729913,
+            "kept": [
+              "IMG_0528.jpeg",
+              "IMG_2349.jpeg",
+              "IMG_2358.jpeg",
+              "IMG_2367_2.jpeg",
+              "IMG_2391.jpeg",
+              "IMG_2400.jpeg"
+            ]
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "mode": "true",
+        "threshold": 18,
+        "params": {
+          "sharpness_w": 0.9,
+          "w": 0.5,
+          "lam": 0.5
+        },
+        "train_f1": 0.7741935483870969,
+        "n_train_photos": 78,
+        "n_test_photos": 12,
+        "n_test_groups": 6,
+        "methods": {
+          "keep-all": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "photos_kept": 12,
+            "saved_fraction_photos": 0.0,
+            "saved_fraction_size": 0.0,
+            "mb_saved": 0.0,
+            "mb_total": 37.146688,
+            "kept": [
+              "IMG_2364.jpeg",
+              "IMG_2368.jpeg",
+              "IMG_2368_2.jpeg",
+              "IMG_2373.jpeg",
+              "IMG_2374.jpeg",
+              "IMG_2374_2.jpeg",
+              "IMG_2568.jpeg",
+              "IMG_2569.jpeg",
+              "IMG_2570.jpeg",
+              "IMG_2571.jpeg",
+              "IMG_2572.jpeg",
+              "IMG_6478.jpeg"
+            ]
+          },
+          "sharpest-only": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1": 0.8333333333333334,
+            "photos_kept": 6,
+            "saved_fraction_photos": 0.5,
+            "saved_fraction_size": 0.38514133480756074,
+            "mb_saved": 14.306725,
+            "mb_total": 37.146688,
+            "kept": [
+              "IMG_2364.jpeg",
+              "IMG_2368_2.jpeg",
+              "IMG_2373.jpeg",
+              "IMG_2568.jpeg",
+              "IMG_2569.jpeg",
+              "IMG_6478.jpeg"
+            ]
+          },
+          "quality-diversity": {
+            "precision": 0.7142857142857143,
+            "recall": 0.8333333333333334,
+            "f1": 0.7692307692307692,
+            "photos_kept": 7,
+            "saved_fraction_photos": 0.41666666666666663,
+            "saved_fraction_size": 0.31481231920326247,
+            "mb_saved": 11.694235,
+            "mb_total": 37.146688,
+            "kept": [
+              "IMG_2364.jpeg",
+              "IMG_2368_2.jpeg",
+              "IMG_2373.jpeg",
+              "IMG_2568.jpeg",
+              "IMG_2569.jpeg",
+              "IMG_2572.jpeg",
+              "IMG_6478.jpeg"
+            ]
+          },
+          "random": {
+            "precision": 0.6416666666666666,
+            "recall": 0.6416666666666666,
+            "f1": 0.6416666666666666,
+            "photos_kept": 6,
+            "saved_fraction_photos": 0.5,
+            "saved_fraction_size": 0.4299557702156381,
+            "mb_saved": 15.97143285,
+            "mb_total": 37.146688,
+            "kept": [
+              "IMG_2364.jpeg",
+              "IMG_2368_2.jpeg",
+              "IMG_2374.jpeg",
+              "IMG_2568.jpeg",
+              "IMG_2572.jpeg",
+              "IMG_6478.jpeg"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

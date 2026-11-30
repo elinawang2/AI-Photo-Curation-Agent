@@ -74,7 +74,7 @@ def compute_pairwise_metrics(true_group_of: dict, pred_groups: list) -> tuple:
         true_group_of: a dict containing the true labels, maps group ID -> list of file names
         pred_group: a 2D list that contains only the training data for a given fold
 
-    Return:
+    Returns:
         precision, recall, fscore for the positive class, representing the images that were grouped together
     """
     # for each group list
@@ -109,7 +109,7 @@ def calculate_thresholds(hashes: dict, n_folds: int, thresholds: list) -> tuple:
         n_folds: int that contains the number of folds
         thresholds: a list that contains the range of thresholds to consider 
 
-    Return:
+    Returns:
         a dict that contains the per-fold results of training and test metrics, including the thresholds for each fold
     """
     # calculate metrics for each fold
