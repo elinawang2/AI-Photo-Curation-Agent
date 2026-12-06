@@ -131,6 +131,9 @@ def keep_precision_recall_f1(kept: set, names: list, is_keep: dict) -> tuple:
 
     return precision, recall, f1
 
+def predicted_groups(names: list, hashes: dict, threshold: int) -> list:
+    return project.group_images({n: hashes[n] for n in names}, threshold)
+
 
 def file_sizes(paths: list) -> dict:
     """
@@ -211,7 +214,7 @@ def select_in_groups(groups: list, quality: dict, hashes: dict, w: float, lam: f
 
 def tune(train_groups: list, train_names: list, hashes: dict, features: dict, is_keep: dict, distance_scale: float) -> tuple:
     """
-    Grid-search the selection settings to keep the best  F1 on the training photos
+    Grid-search the selection settings to keep the best F1 on the training photos
 
     Args:
         train_groups: a list containing groups in the fold
@@ -241,6 +244,23 @@ def tune(train_groups: list, train_names: list, hashes: dict, features: dict, is
                 best_params = {"sharpness_w": sharpness_w, "w": w, "lam": lam}
 
     return best_params, best_f1
+
+def tune_final(hashes: dict, features: dict, is_keep: dict, threshold: int) -> tuple:
+    """
+    Grid-search the selection settings on all labeled photos (no folds), to be used for the final parameters
+
+    Args:
+        hashes: dict mapping filename to pHash (all labeled photos)
+        features: dict mapping filename to its sharpness/exposure scores
+        is_keep: dict mapping filename to True if the photo is labeled a keeper
+        threshold: the final grouping threshold; also used as the diversity scale
+
+    Returns:
+        the chosen settings as {"sharpness_w", "w", "lam"}, and the F1 they reach on the same photos
+    """
+    names = sorted(is_keep)
+    groups = predicted_groups(names, hashes, threshold)
+    return tune(groups, names, hashes, features, is_keep, threshold)
 
 def evaluate_methods(groups: list, eval_names: list, params: dict, hashes: dict, features: dict, is_keep: dict, size_of: dict, distance_scale: float) -> dict:
     """
@@ -302,8 +322,8 @@ def run_fold(fold: int, mode: str, groups: dict, folds: dict, hashes: dict, feat
 
     # split filenames into train/test groups for predictions and ground-truth
     if mode == "predicted":
-        train_groups = project.group_images({n: hashes[n] for n in train_names}, threshold)
-        test_groups = project.group_images({n: hashes[n] for n in test_names}, threshold)
+        train_groups = predicted_groups(train_names, hashes, threshold)
+        test_groups = predicted_groups(test_names, hashes, threshold)
     elif mode == "true":
         train_groups, test_groups = true_groups_for(groups, folds, fold)
     else:
@@ -371,6 +391,10 @@ def main():
     for _, by_mode in output.items():
         print_method_summary(by_mode["predicted"], "predicted groups")
         print_method_summary(by_mode["true"], "true groups")
+
+    final_params, final_f1 = tune_final(hashes, features, is_keep, project.FINAL_THRESHOLD)
+    print(f"\nFinal settings (tuned on all labeled photos, threshold {project.FINAL_THRESHOLD}): {final_params}")
+    print(f"  F1 on those same photos: {final_f1:.2f} (not a held-out result, so do not report it as one)")
 
     # save results to a json file
     RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)

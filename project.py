@@ -16,9 +16,14 @@ FOLDS_PATH = Path("data/folds.json")
 CLIP_LOW = 5
 CLIP_HIGH = 250
 MAX_SIDE = 1024
-SHARPNESS_WEIGHT = 0.7
 LOW_PERCENTILE = 1
 HIGH_PERCENTILE = 99
+
+# Final parameters
+FINAL_THRESHOLD = 18
+SHARPNESS_WEIGHT = 0.9
+DIVERSITY_WEIGHT = 0.5
+LAMBDA = 0.4
 
 def get_images(path: Path) -> list:
     # get image paths from the folder path
@@ -328,6 +333,11 @@ def objective(group: list, quality: dict, diversity: dict, w: float, lam: float)
     J(S) for one group
 
     Args:
+        group: 
+        quality: quality: dict mapping filename to quality score
+        diversity: dict containing the scaled diversity for each pair
+        w: float containing the diversity weight
+        lam: float containing the lambda value 
 
     Returns:
         the objective value for the given group
