@@ -392,10 +392,6 @@ def main():
         print_method_summary(by_mode["predicted"], "predicted groups")
         print_method_summary(by_mode["true"], "true groups")
 
-    final_params, final_f1 = tune_final(hashes, features, is_keep, project.FINAL_THRESHOLD)
-    print(f"\nFinal settings (tuned on all labeled photos, threshold {project.FINAL_THRESHOLD}): {final_params}")
-    print(f"  F1 on those same photos: {final_f1:.2f} (not a held-out result, so do not report it as one)")
-
     # save results to a json file
     RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(RESULTS_PATH, "w") as f:

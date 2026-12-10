@@ -1,5 +1,6 @@
 # ignore data/raw folder
 data/raw
+data/demo
 
 # ignore OS specific files
 .DS_Store

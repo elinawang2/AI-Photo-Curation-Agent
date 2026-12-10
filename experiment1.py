@@ -71,7 +71,7 @@ def compute_pairwise_metrics(true_group_of: dict, pred_groups: list) -> tuple:
     Computes the precision, recall and f1 for every pair of images in pred_groups (should match true_group_of)
 
     Args:
-        true_group_of: a dict containing the true labels, maps group ID -> list of file names
+        true_group_of: a dict containing the true labels, mapping filename -> group ID
         pred_group: a 2D list that contains only the training data for a given fold
 
     Returns:
