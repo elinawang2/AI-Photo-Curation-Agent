@@ -13,9 +13,11 @@ EXTENSIONS = {".jpg", ".jpeg", ".png"}
 RAW_DIR = Path("data/raw")
 LABELS_PATH = Path("data/labels.json")
 FOLDS_PATH = Path("data/folds.json")
+MAX_SIDE = 1024
+
+# exposure limits
 CLIP_LOW = 5
 CLIP_HIGH = 250
-MAX_SIDE = 1024
 LOW_PERCENTILE = 1
 HIGH_PERCENTILE = 99
 
@@ -62,7 +64,7 @@ def group_images(hashes: dict, threshold: int=18) -> list:
         threshold: int that contains the distance threshold
 
     Returns:
-        a 2D list that results from grouping images using the threshold
+        groups: a 2D list that results from grouping images using the threshold
     """
     if not hashes:
         return None
@@ -84,6 +86,7 @@ def group_images(hashes: dict, threshold: int=18) -> list:
             groups.append([name])
             reps.append({"rep": h, "members": [name]})
 
+    # only return groups since reps was only used to keep track of the representative hash for each group
     return groups
 
 def load_labels(labels_path: Path = LABELS_PATH) -> tuple:
@@ -105,11 +108,12 @@ def load_labels(labels_path: Path = LABELS_PATH) -> tuple:
     with open(labels_path) as f:
         raw = json.load(f)
 
-    # for each group 
+    # for each group in json 
     for group_id, entry in raw.items():
         if not isinstance(entry, dict):
             print(f"Entry for group {group_id} is not a dict")
 
+        # get all photos and kept photos, use empty list as default
         photos = entry.get("photos", [])
         keep = entry.get("keep", [])
 
@@ -121,11 +125,11 @@ def load_labels(labels_path: Path = LABELS_PATH) -> tuple:
             if k not in photos:
                 print(f"{group_id}: keeper {k} is not in this group's photos")
 
-        names = []
+        names = []  # a list of filenames in the current group
         for p in photos:
-            name = Path(p).name
+            name = Path(p).name # get photo name from path
             group_of[name] = group_id
-            is_keep[name] = p in keep
+            is_keep[name] = p in keep # whether or not the photo is labeled as keep
             names.append(name)
 
         groups[group_id] = names
@@ -134,8 +138,7 @@ def load_labels(labels_path: Path = LABELS_PATH) -> tuple:
 
 def make_folds(groups: dict, n_folds: int = N_FOLDS, seed: int = SEED) -> dict:
     """
-    Create folds for cross validation. Save folds to json file so that the same folds are used 
-    for all experiments and learning.
+    Create folds for cross validation. Save folds to json file so that the same folds are used for all experiments and learning.
 
     Args: 
         groups: the ground truth -  a dict of the group ID mapping to filename
@@ -143,7 +146,7 @@ def make_folds(groups: dict, n_folds: int = N_FOLDS, seed: int = SEED) -> dict:
         seed: random seed - int
 
     Returns:
-        dict - mapping group ID to fold number
+        folds: a dict mapping group ID -> fold number
     """
     if len(groups) < n_folds:
         print(f"There is less groups ({len(groups)}) than folds ({n_folds}).")
@@ -157,9 +160,7 @@ def make_folds(groups: dict, n_folds: int = N_FOLDS, seed: int = SEED) -> dict:
     for g, names in groups.items():
         if len(names) > 1:
             multi.append(g)
-
-    for g, names in groups.items():
-        if len(names) == 1:
+        else:
             singles.append(g)
 
     multi.sort()
@@ -169,7 +170,7 @@ def make_folds(groups: dict, n_folds: int = N_FOLDS, seed: int = SEED) -> dict:
 
     folds = {}
     for i, group_id in enumerate(multi + singles):
-        folds[group_id] = i % n_folds
+        folds[group_id] = i % n_folds   # split the groups evenly into n folds
 
     return folds
 
@@ -184,8 +185,9 @@ def load_folds(groups: dict, path: Path = FOLDS_PATH, n_folds: int = N_FOLDS, se
         seed: int that holds the random seed
 
     Returns: 
-        dict that maps group ID -> fold
+        folds: a dict mapping group ID -> fold
     """
+    # it exists, load json containing folds
     if path.exists():
         with open(path) as f:
             folds = json.load(f)
@@ -216,13 +218,13 @@ def get_fold_names(groups: dict, folds: dict, test_fold: int) -> tuple:
         test_fold: int that holds the current test fold
 
     Returns:
-        two sorted lists containing the names of all files in the training/test set
+        train, test: two sorted lists containing the names of all files in the training/test set
     """
     train, test = [], []
     for group_id, names in groups.items():
-        if folds[group_id] == test_fold:
+        if folds[group_id] == test_fold: # add filenames to test set if the group IDs match
             test.extend(names)
-        else:
+        else: # otherwise add filenames to the test set
             train.extend(names)
 
     return sorted(train), sorted(test)
@@ -235,7 +237,7 @@ def compute_features(paths: list) -> dict:
         paths: list of paths to images in the dataset
 
     Returns:
-        a dict mapping file name to a dict containing its sharpness and exposure scores
+        features: a dict mapping file name -> a dict containing its sharpness and exposure scores {"sharpness", "exposure"}
     """
     features = {}
     for path in sorted(paths):
@@ -245,22 +247,26 @@ def compute_features(paths: list) -> dict:
             return None
 
         # convert image to grayscale
+        # grayscales allows us to evaluate intensity changes without considering the color factor (common practice)
         gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
         height, width = gray.shape
-        scale = min(1.0, MAX_SIDE / max(height, width))
+        scale = min(1.0, MAX_SIDE / max(height, width)) # resize image if the longest side exceeds MAX_SIDE
 
         if scale < 1.0:
             gray = cv2.resize(gray, None, fx=scale, fy=scale)
 
         # compute sharpness
+        # calculates the second spatial derivative of the image 
+        # then take the variance of the Laplacian values
         var = cv2.Laplacian(gray, cv2.CV_64F).var()
 
         # compute exposure
+        # calculate how far the mean intensity is from 128
         mean_term = 1.0 - abs(float(gray.mean()) - 128.0) / 128.0
-        clipped_fraction = float(((gray < CLIP_LOW) | (gray > CLIP_HIGH)).mean())
-        low, high = np.percentile(gray, [LOW_PERCENTILE, HIGH_PERCENTILE])
-        range_term = float(high - low) / 255.0
-        exp = mean_term * (1.0 - clipped_fraction) * range_term
+        clipped_fraction = float(((gray < CLIP_LOW) | (gray > CLIP_HIGH)).mean()) # the fraction of pixels that are very dark/light
+        low, high = np.percentile(gray, [LOW_PERCENTILE, HIGH_PERCENTILE])  
+        range_term = float(high - low) / 255.0  # the range of intensities that are inside the low-high percentile
+        exp = mean_term * (1.0 - clipped_fraction) * range_term # combine all 3
 
         features[path.name] = {"sharpness": float(var), "exposure": exp}
 
@@ -273,10 +279,10 @@ def ratio_to_best(values: dict) -> dict:
     this ensures the lowest scoring image can still be chosen if the image is different enough
 
     Args:
-        values: dict mapping feature type (ex. sharpness) to its corresponding value
+        values: dict mapping feature type (ex. sharpness) -> its corresponding value
 
     Return: 
-        a dict mapping features to the normalized value
+        a dict mapping features -> the normalized value
     """
     best = max(values.values())
     if best <= 0:
@@ -291,36 +297,41 @@ def quality_scores(features: dict, groups: dict, sharpness_w: float=SHARPNESS_WE
     Any single-group images are scored 1.0
 
     Args:
-        features: dict that maps filename to a dict containing sharpness and exposure
-        groups: dict that maps group ID to a list of filenames in that group
+        features: dict that maps filename -> a dict containing sharpness and exposure {"sharpness", "exposure"}
+        groups: dict that maps group ID -> list of filenames in that group
         sharpness_w: float that holds the weight of sharpness in range [0, 1] (exposure weight = 1 - sharpness weight)
     
     Returns:
-        dict that maps filename to quality score in [0, 1]
+        scores: dict that maps filename -> quality score in [0, 1]
     """
     scores = {}
     for names in groups.values():
+        # normalize the sharpness and exposure scores
         s = ratio_to_best({n: features[n]["sharpness"] for n in names})
         e = ratio_to_best({n: features[n]["exposure"] for n in names})
 
         for n in names:
+            # calculate quality score for each image using the sharpness weight
+            # Quality score = (w * sharpness) + ((1-w) * exposure)
             scores[n] = sharpness_w * s[n] + (1.0 - sharpness_w) * e[n]
 
     return scores
 
 def calculate_pairwise_diversity(names: list, hashes: dict, distance_scale: float) -> dict:
-    """Scaled pHash distance between every pair of images in [0, 1] 
+    """
+    Scaled pHash distance between every pair of images in [0, 1] 
 
     Args:
         names: the images in one group
-        hashes: dict mapping filename to pHash
+        hashes: dict that maps filename -> pHash
         distance_scale: distance to be scaled
 
     Returns:
-        dict containing the scaled diversity for each pair
+        diversity: dict that contains the scaled diversity for each pair (2D)
     """
     diversity = {n: {} for n in names}
     for a, b in combinations(names, 2):
+        # diversity is the scaled Hamming Distance between two images
         value = min(int(hashes[a] - hashes[b]) / distance_scale, 1.0)
         diversity[a][b] = value
         diversity[b][a] = value
@@ -333,23 +344,23 @@ def objective(group: list, quality: dict, diversity: dict, w: float, lam: float)
     J(S) for one group
 
     Args:
-        group: 
-        quality: quality: dict mapping filename to quality score
+        group: a list of kept images for current group
+        quality: dict that maps filename -> quality score
         diversity: dict containing the scaled diversity for each pair
         w: float containing the diversity weight
         lam: float containing the lambda value 
 
     Returns:
-        the objective value for the given group
+        the objective value for the given subset
     """
     total = 0.0
     for c in group:
         others = [diversity[c][s] for s in group if s != c]
-        d = min(others) if others else 1.0
+        d = min(others) if others else 1.0  # the minimum diversity - the most similar image to c
 
-        total += quality[c] * ((1.0 - w) + w * d)
+        total += quality[c] * ((1.0 - w) + w * d) # calculate quality-diversity: Quality * ((1-w) + (w * d))
 
-    return total - lam * len(group)
+    return total - lam * len(group) # subtract the storage weight
 
 
 def greedy_selection(names: list, quality: dict, hashes: dict, w: float, lam: float, distance_scale: float) -> list:
@@ -357,8 +368,8 @@ def greedy_selection(names: list, quality: dict, hashes: dict, w: float, lam: fl
 
     Args:
         names: list of filenames in a group
-        quality: a dict mapping filename to quality score
-        hashes: a dict mapping filename to pHash
+        quality: a dict mapping filename -> quality score
+        hashes: a dict mapping filename -> pHash
         w: a float in [0,1] containing the hyperparameter
         lam: a float containing the hyperparameter, must be >= 0
         distance_scale: a float containing the amount to scale distances by, must be > 0
@@ -367,28 +378,32 @@ def greedy_selection(names: list, quality: dict, hashes: dict, w: float, lam: fl
         The kept filenames in the order they were added (the best image first)
     """
     names = sorted(names)
+    # automatically keep single image groups
     if len(names) == 1:
         return names[:]
 
     diversity = calculate_pairwise_diversity(names, hashes, distance_scale)
+    # choose the best initial image
     best_first = max(names, key=lambda n: (quality[n], -names.index(n))) # choose the first name for ties
     kept = [best_first]
 
+    # calculate the objecive for the inital image
     current = objective(kept, quality, diversity, w, lam)
 
     while True:
         best_name, best_gain = None, 0.0
 
+        # for every image that has not been selected
         for c in names:
             if c in kept:
                 continue
 
             gain = objective(kept + [c], quality, diversity, w, lam) - current
-            if gain > best_gain:
+            if gain > best_gain:    # update the best gain, if improved
                 best_name, best_gain = c, gain
 
         if best_name is None:
-            return kept
+            return kept # no more gain, no more images to keep
         
         kept.append(best_name)
         current += best_gain
