@@ -407,11 +407,3 @@ def greedy_selection(names: list, quality: dict, hashes: dict, w: float, lam: fl
         
         kept.append(best_name)
         current += best_gain
-
-if __name__ == "__main__":
-    paths = get_images(RAW_DIR)
-    hashes = compute_hashes(paths)
-    groups = group_images(hashes, 18)
-    #true_groups, group_of, is_keep = load_labels()
-    for g in groups:
-        print(g)
