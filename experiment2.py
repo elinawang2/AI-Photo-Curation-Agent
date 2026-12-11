@@ -3,11 +3,10 @@ from pathlib import Path
 import json
 from itertools import product
 from pathlib import Path
-from statistics import mean, stdev
+from statistics import mean
 
 import project
 
-BYTES_PER_MB = 1_000_000
 SHARPNESS_WEIGHTS = [0.5, 0.7, 0.9, 1.0]
 DIVERSITY_WEIGHTS = [0.0, 0.25, 0.5, 0.75]
 LAMBDAS = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]
@@ -177,8 +176,8 @@ def storage_summary(kept: set, names: list, size_of: dict) -> dict:
     return {
         "saved_fraction_photos": 1 - len(kept) / len(evaluated),
         "saved_fraction_size": 1 - kept_bytes / total_bytes if total_bytes else 0.0,
-        "mb_saved": (total_bytes - kept_bytes) / BYTES_PER_MB,
-        "mb_total": total_bytes / BYTES_PER_MB,
+        "mb_saved": (total_bytes - kept_bytes) / 1_000_000,
+        "mb_total": total_bytes / 1_000_000,
     }
 
 

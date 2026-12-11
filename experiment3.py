@@ -9,7 +9,6 @@ import project
 import experiment2 as exp2
 
 MATCH_TOLERANCE = 1e-9
-N_WORST_SHOWN = 5
 
 
 def exhaustive_best_subset(names: list, quality: dict, hashes: dict, w: float, lam: float, distance_scale: float) -> list:
