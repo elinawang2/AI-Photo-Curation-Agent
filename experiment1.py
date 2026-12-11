@@ -211,3 +211,17 @@ def plot_experiment1(results, out_dir: Path, thresholds: list) -> None:
     fig.tight_layout()
     fig.savefig(out_dir / "exp1_held_out_test_scores.png", dpi=150)
     plt.close(fig)
+
+def main():
+    paths = project.get_images(Path("data/raw"))
+    hashes = project.compute_hashes(paths)
+
+    # Test the results on threshold = 10
+    print("Threshold 10 results:")
+    calculate_thresholds(hashes, 5, [10])
+
+    thresholds = [2,4,6,8,10,12,14,16,18,20,22,24,26]
+    calculate_thresholds(hashes, 5, thresholds)
+
+if __name__ == "__main__":
+    main()
